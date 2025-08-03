@@ -1,0 +1,155 @@
+:root {
+	--sigma-orange: #ff8c42;
+	--sigma-blue: #2d7dd2;
+	--sigma-cream: #fff3b0;
+	--sigma-red: #f0544f;
+	--sigma-green: #72b01d;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Courier New", monospace;
+	background: var(--sigma-cream);
+	color: #111;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+header,
+footer {
+	text-align: center;
+	padding: 1.5rem;
+	background: var(--sigma-orange);
+	color: #fff;
+}
+
+header h1 {
+	margin: 0 0 0.5rem;
+}
+
+.tagline {
+	font-style: italic;
+}
+
+.funisover {
+	display: inline-block;
+	margin-top: 0.5rem;
+	padding: 0.6rem 1rem;
+	background: var(--sigma-blue);
+	color: #fff;
+	text-decoration: none;
+	border-radius: 5px;
+	transition: transform 0.2s;
+}
+.funisover:hover {
+	transform: scale(1.08);
+}
+
+#preview,
+#subscription {
+	margin: 2rem auto;
+	max-width: 600px;
+	text-align: center;
+}
+
+#preview img {
+	width: 100%;
+	border-radius: 12px;
+	box-shadow: 0 8px 14px rgba(0, 0, 0, 0.15);
+}
+
+#button-grid {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	padding: 2rem;
+}
+
+.futility {
+	padding: 1rem;
+	background: var(--sigma-blue);
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	font-size: 0.9rem;
+	cursor: pointer;
+	box-shadow: 0 4px 0 var(--sigma-red);
+	transition: all 0.15s ease-in-out;
+}
+
+.futility:hover {
+	transform: translateY(-3px);
+}
+
+.futility:active {
+	transform: translateY(1px);
+	box-shadow: 0 2px 0 var(--sigma-red);
+}
+
+.jumbo {
+	font-size: 1.4rem;
+	padding: 1.5rem;
+}
+
+.hidden {
+	display: none;
+}
+
+.invert {
+	filter: invert(1) hue-rotate(180deg);
+}
+
+.rainbow {
+	animation: rainbow 4s linear infinite;
+}
+
+@keyframes rainbow {
+	/* in rainbows reference -> radiphead */
+	0% {
+		outline: 5px solid red;
+	}
+	25% {
+		outline: 5px solid yellow;
+	}
+	50% {
+		outline: 5px solid lime;
+	}
+	75% {
+		outline: 5px solid aqua;
+	}
+	100% {
+		outline: 5px solid red;
+	}
+}
+
+.confetti-piece {
+	position: fixed;
+	width: 8px;
+	height: 8px;
+	background: var(--sigma-red);
+	animation: fall linear forwards;
+	opacity: 0.8;
+}
+
+@keyframes fall {
+	to {
+		transform: translateY(100vh) rotate(360deg);
+		opacity: 0;
+	}
+}
+
+#loader-bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	height: 6px;
+	background: var(--sigma-green);
+	width: 0;
+	z-index: 999;
+	transition: width 2s linear;
+}
